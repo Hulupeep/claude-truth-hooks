@@ -1,0 +1,73 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write:*.test.*|Edit:*.test.*|Write:*.spec.*|Edit:*.spec.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/count-tests.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit:*.ts|Edit:*.tsx",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f tsconfig.json ]; then npx tsc --noEmit 2>/dev/null || echo '⚠️ TypeScript errors found'; fi"
+          }
+        ]
+      },
+      {
+        "matcher": "Write:*component*|Edit:*component*|Write:*page*|Edit:*page*|Write:*.jsx|Edit:*.jsx|Write:*.tsx|Edit:*.tsx|Write:*.vue|Edit:*.vue",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/verify-ui.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Write:*api*|Edit:*api*|Write:*route*|Edit:*route*|Write:*handler*|Edit:*handler*|Write:*server*|Edit:*server*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/verify-api.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Write:*schema*|Edit:*schema*|Write:*migration*|Edit:*migration*|Write:*model*|Edit:*model*|Write:*.sql|Edit:*.sql",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/verify-db.sh"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '🚨 TRUTH ENFORCEMENT ACTIVE - All code claims will be verified'"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/scripts/detect-project.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
